@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.reasons-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(78, 205, 196, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 230, 109, 0.1) 0%, transparent 60%),
+    linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.reasons-content {
+  max-width: 800px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reasons-title {
+  font-family: 'Caveat', cursive;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+  position: relative;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.reasons-title.secondary {
+  margin-top: 60px;
+  color: #ff6b6b;
+  text-shadow: 0 0 30px rgba(255, 107, 107, 0.7);
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+  }
+  to {
+    text-shadow: 0 0 40px rgba(255, 107, 107, 0.8), 0 0 60px rgba(255, 107, 107, 0.4);
+  }
+}
+
+.reasons-list {
+  list-style: none;
+  padding: 0;
+}
+
+.reason-item {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease;
+  animation: slideIn 0.5s ease-out backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.reason-item::before {
+  content: '💕';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+.sad-list .reason-item::before {
+  content: '💔';
+}
+
+.reason-item:nth-child(1) { animation-delay: 0.1s; }
+.reason-item:nth-child(2) { animation-delay: 0.2s; }
+.reason-item:nth-child(3) { animation-delay: 0.3s; }
+.reason-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reason-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+  border-color: rgba(255, 107, 107, 0.3);
+  box-shadow: 0 10px 40px rgba(255, 107, 107, 0.2);
+}
+
+.reason-item span {
+  font-size: 1.3rem;
+  color: #fff;
+  text-align: center;
+  font-weight: 500;
+  padding-left: 30px;
+}
+
+.reason-image {
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.reason-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 50px rgba(255, 107, 107, 0.3);
+}
+
+.happy-img {
+  max-width: 300px;
+  width: 100%;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.sad-img {
+  max-width: 280px;
+  width: 100%;
+  filter: grayscale(20%);
+  animation: shake 3s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+.earth-img {
+  max-width: 350px;
+  width: 100%;
+  border-radius: 50%;
+  animation: burn 3s ease-in-out infinite alternate;
+}
+
+@keyframes burn {
+  from {
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.5), 0 0 60px rgba(255, 50, 0, 0.3);
+  }
+  to {
+    box-shadow: 0 0 50px rgba(255, 100, 0, 0.8), 0 0 100px rgba(255, 50, 0, 0.5);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .reasons-title {
+    font-size: 2.5rem;
+  }
+  
+  .reason-item {
+    padding: 20px;
+  }
+  
+  .reason-item span {
+    font-size: 1.1rem;
+  }
+  
+  .reason-item::before {
+    display: none;
+  }
+  
+  .reason-item span {
+    padding-left: 0;
+  }
+}

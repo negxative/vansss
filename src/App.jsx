@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import councilImage from './assets/council.png'
 import blushImage from './assets/blush.png'
+import bgImage from './assets/bg.jpg'
 import './App.css'
 
 function App() {
@@ -135,7 +136,11 @@ function App() {
   return (
     <div className="app-container">
       {/* Fourth page - revealed after third slides right */}
-      <div className="fourth-layer" onMouseMove={questionStage === 1 ? handleMouseMove : undefined}>
+      <div
+        className="fourth-layer"
+        onMouseMove={questionStage === 1 ? handleMouseMove : undefined}
+        style={{ backgroundImage: `url(${bgImage})` }}
+      >
 
         {/* Success Screen */}
         {dateAccepted && (
@@ -184,6 +189,17 @@ function App() {
               </h2>
               <p className="question-subtext">
                 So, with no malice in my heart and all respect, would you like to go on a date with me on feb 14th 👉👈 ?
+                <div>
+                  To know why we should hangout together{' '}
+                  <a
+                    href="/reasons.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="click-here-link"
+                  >
+                    click here
+                  </a>
+                </div>
               </p>
               {questionStage === 2 && (
                 <div className="options-container">

@@ -13,21 +13,39 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 50%, #4a1942 0%, #2d102a 40%, #1a0a18 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 0;
   overflow: hidden;
 }
 
+.fourth-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.fourth-layer>* {
+  position: relative;
+  z-index: 1;
+}
+
 /* Full screen question (Screen 1) */
 .fullscreen-question {
-  font-size: clamp(1.8rem, 5vw, 3.5rem);
-  font-weight: 600;
-  color: #fafafa;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  color: #fff;
   text-align: center;
   padding: 0 2rem;
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.6s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9);
 }
 
 .fullscreen-question.visible {
@@ -97,12 +115,14 @@
   gap: 1.5rem;
   padding: 2rem;
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 150, 200, 0.3);
   opacity: 0;
   transform: translateY(30px);
   transition: all 0.5s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .question-item.visible {
@@ -111,7 +131,7 @@
 }
 
 .question-item.answered {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.5);
   padding: 1.5rem;
 }
 
@@ -127,7 +147,7 @@
 
 /* Compact state for answered questions */
 .question-item.compact {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.5);
   padding: 1rem 1.5rem;
   gap: 0.5rem;
 }
@@ -145,22 +165,27 @@
 
 .answered-text {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 700;
   color: #4ade80;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .answered-text.declined {
-  color: #f87171;
+  color: #ff8a9b;
   font-size: 0.9rem;
 }
 
 .question-text {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
-  font-weight: 600;
-  color: #fafafa;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #fff;
   text-align: center;
   opacity: 1;
   transform: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.7);
 }
 
 .question-text.visible {
@@ -197,16 +222,17 @@
   align-items: center;
   justify-content: center;
   padding: 1rem 3rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.4);
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
 }
 
 .option-label:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 .option-label input {
@@ -215,19 +241,23 @@
 
 .option-text {
   font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-weight: 500;
-  color: #fafafa;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .yes-option {
-  background: rgba(74, 222, 128, 0.2);
-  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.3);
+  border-color: rgba(74, 222, 128, 0.7);
 }
 
 .yes-option:hover {
-  background: rgba(74, 222, 128, 0.4);
-  border-color: rgba(74, 222, 128, 0.8);
+  background: rgba(74, 222, 128, 0.5);
+  border-color: #4ade80;
   transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
 }
 
 .yes-option.selected {
@@ -238,28 +268,29 @@
 }
 
 .no-option {
-  background: rgba(248, 113, 113, 0.2);
-  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.3);
+  border-color: rgba(248, 113, 113, 0.7);
   cursor: not-allowed;
   position: relative;
 }
 
 .no-option.runaway:hover {
-  background: rgba(248, 113, 113, 0.2);
-  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.3);
+  border-color: rgba(248, 113, 113, 0.7);
 }
 
 /* Normal clickable No option */
 .no-option-normal {
-  background: rgba(248, 113, 113, 0.2);
-  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.3);
+  border-color: rgba(248, 113, 113, 0.7);
   cursor: pointer;
 }
 
 .no-option-normal:hover {
-  background: rgba(248, 113, 113, 0.4);
-  border-color: rgba(248, 113, 113, 0.8);
+  background: rgba(248, 113, 113, 0.5);
+  border-color: #f87171;
   transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(248, 113, 113, 0.4);
 }
 
 /* Question blocks */
@@ -294,12 +325,13 @@
 
 /* Question subtext */
 .question-subtext {
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: #fff;
   text-align: center;
   line-height: 1.6;
   max-width: 500px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 /* Previous question hint */
@@ -311,26 +343,28 @@
 
 /* Unsure option (gray) */
 .unsure-option {
-  background: rgba(156, 163, 175, 0.2);
-  border-color: rgba(156, 163, 175, 0.5);
+  background: rgba(156, 163, 175, 0.3);
+  border-color: rgba(156, 163, 175, 0.7);
 }
 
 .unsure-option:hover {
-  background: rgba(156, 163, 175, 0.4);
-  border-color: rgba(156, 163, 175, 0.8);
+  background: rgba(156, 163, 175, 0.5);
+  border-color: #9ca3af;
   transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(156, 163, 175, 0.4);
 }
 
 /* Accept date option (green/pink) */
 .accept-option {
-  background: rgba(236, 72, 153, 0.2);
-  border-color: rgba(236, 72, 153, 0.5);
+  background: rgba(236, 72, 153, 0.3);
+  border-color: rgba(236, 72, 153, 0.7);
 }
 
 .accept-option:hover {
-  background: rgba(236, 72, 153, 0.4);
-  border-color: rgba(236, 72, 153, 0.8);
+  background: rgba(236, 72, 153, 0.5);
+  border-color: #ec4899;
   transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
 }
 
 /* Success screen */
@@ -340,19 +374,29 @@
   align-items: center;
   gap: 1.5rem;
   animation: successPop 0.6s ease forwards;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 150, 200, 0.4);
 }
 
 .success-text {
   font-size: clamp(3rem, 10vw, 6rem);
   font-weight: 800;
-  color: #fafafa;
+  color: #fff;
   text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 
 .success-subtext {
   font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.7);
 }
 
 @keyframes successPop {
@@ -378,7 +422,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 50%, #1a4a3a 0%, #0d3328 40%, #061a14 100%);
+  background: radial-gradient(circle at 50% 50%, #0d1a14 0%, #081210 40%, #040a08 100%);
   z-index: 1;
   transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -452,26 +496,26 @@
   z-index: 5;
 }
 
-/* Warm yellow gradient background */
+/* Warm yellow gradient background - subtle dark version */
 .yellow-gradient-bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, #d4a53a 0%, #b8860b 30%, #8b6914 60%, #5c4a0f 100%);
+  background: radial-gradient(circle at 50% 50%, #2a1f0a 0%, #1a150a 30%, #120e06 60%, #080604 100%);
   overflow: hidden;
 }
 
-/* Moving gradient spots */
+/* Moving gradient spots - subtle dark amber */
 .gradient-spot {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.7;
+  opacity: 0.5;
 }
 
 .spot-1 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, #f0c040 0%, transparent 70%);
+  background: radial-gradient(circle, #3a2a10 0%, transparent 70%);
   top: 10%;
   left: 20%;
   animation: moveSpot1 8s ease-in-out infinite;
@@ -480,7 +524,7 @@
 .spot-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #e6a020 0%, transparent 70%);
+  background: radial-gradient(circle, #2a1a08 0%, transparent 70%);
   top: 40%;
   right: 10%;
   animation: moveSpot2 10s ease-in-out infinite;
@@ -489,7 +533,7 @@
 .spot-3 {
   width: 250px;
   height: 250px;
-  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+  background: radial-gradient(circle, #4a3510 0%, transparent 70%);
   bottom: 20%;
   left: 40%;
   animation: moveSpot3 7s ease-in-out infinite;
@@ -583,16 +627,17 @@
 
 /* Council text */
 .council-text {
-  font-size: clamp(1.2rem, 3.5vw, 2.5rem);
-  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 800;
   letter-spacing: 0.02em;
-  color: #1a1a1a;
+  color: #fafafa;
   text-align: center;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4em;
-  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.8);
 }
 
 /* Word animation */
@@ -675,7 +720,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a0a;
+  background: linear-gradient(180deg, #030303 0%, #0a0a0a 30%, #050505 70%, #000000 100%);
   overflow: hidden;
 }
 
@@ -747,4 +792,31 @@
   inset: 0;
   background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
   pointer-events: none;
+}
+
+/* Click here link */
+.click-here-link {
+  color: #ff8ab4;
+  text-decoration: none;
+  font-weight: 800;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+  background: rgba(255, 100, 150, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.click-here-link:hover {
+  color: #fff;
+  background: rgba(255, 100, 150, 0.5);
+  text-shadow: 0 0 15px rgba(255, 138, 180, 0.8);
+  box-shadow: 0 0 20px rgba(255, 100, 150, 0.4);
+}
+
+.click-here-link::after {
+  content: ' 💕';
+  font-size: 0.9em;
 }
