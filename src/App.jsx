@@ -54,6 +54,8 @@ function App() {
     )
 
     const minDistance = 200
+    const safeMargin = 100 // Keep button this far from edges
+    const initialOffsetX = 150
 
     if (distance < minDistance) {
       const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX)
@@ -62,16 +64,30 @@ function App() {
       let newX = noPosition.x + Math.cos(angle) * moveDistance
       let newY = noPosition.y + Math.sin(angle) * moveDistance
 
-      const padding = 20
-      const initialOffsetX = 150
+      // Define safe boundaries (keeping button well away from edges)
+      const minX = -(window.innerWidth / 2 - initialOffsetX) + safeMargin
+      const maxX = (window.innerWidth / 2 - initialOffsetX) - safeMargin
+      const minY = -(window.innerHeight / 2) + safeMargin
+      const maxY = (window.innerHeight / 2) - safeMargin
 
-      const minX = -(window.innerWidth / 2 + initialOffsetX) + btnWidth / 2 + padding
-      const maxX = (window.innerWidth / 2 - initialOffsetX) - btnWidth / 2 - padding
-      const minY = -(window.innerHeight / 2) + btnHeight / 2 + padding
-      const maxY = (window.innerHeight / 2) - btnHeight / 2 - padding
+      // Check if button would be cornered (hitting boundary limits)
+      const wouldHitLeftOrRight = newX <= minX || newX >= maxX
+      const wouldHitTopOrBottom = newY <= minY || newY >= maxY
+      const isCornered = wouldHitLeftOrRight && wouldHitTopOrBottom
 
-      newX = Math.max(minX, Math.min(maxX, newX))
-      newY = Math.max(minY, Math.min(maxY, newY))
+      if (isCornered && distance < 120) {
+        // Button is cornered and mouse is very close - teleport to opposite area
+        newX = -noPosition.x * 0.8
+        newY = -noPosition.y * 0.8
+
+        // Make sure teleport destination is also within bounds
+        newX = Math.max(minX, Math.min(maxX, newX))
+        newY = Math.max(minY, Math.min(maxY, newY))
+      } else {
+        // Normal clamping to boundaries
+        newX = Math.max(minX, Math.min(maxX, newX))
+        newY = Math.max(minY, Math.min(maxY, newY))
+      }
 
       setNoPosition({ x: newX, y: newY })
     }
