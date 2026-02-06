@@ -5,6 +5,62 @@
   overflow: hidden;
 }
 
+/* YouTube Music Player - Fixed top right */
+.youtube-player {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  z-index: 9999;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: fadeInPlayer 1s ease-out 1s forwards;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: #000;
+}
+
+/* 16:9 aspect ratio wrapper */
+.youtube-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  /* 16:9 = 9/16 = 0.5625 */
+  height: 0;
+  overflow: hidden;
+}
+
+.youtube-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 10px;
+}
+
+@keyframes fadeInPlayer {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.95);
+  }
+
+  100% {
+    opacity: 0.5;
+    transform: translateX(-50px) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .youtube-player {
+    width: 260px;
+    top: 10px;
+    right: 10px;
+  }
+}
+
 /* ========== FOURTH PAGE ========== */
 .fourth-layer {
   position: absolute;

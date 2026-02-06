@@ -151,6 +151,20 @@ function App() {
 
   return (
     <div className="app-container">
+      {/* YouTube Music Player - Fixed top right */}
+      <div className="youtube-player" >
+        <div className="youtube-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/s2LIrbK1tSA?si=WN9vyB8z7KUgA1pN&start=49&autoplay=1"
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </div>
+
       {/* Fourth page - revealed after third slides right */}
       <div
         className="fourth-layer"
